@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- data-show="opening": the site is the intro, the logo, the tagline and the links.
+     data-show="all": also the bar, the genre line, Films, About and the footer. Change the one word when there is something to watch. -->
+<html lang="en" id="top" data-show="opening">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MythKite Animation</title>
+<meta name="description" content="I'm a hobbyist filmmaker, and MythKite Animation is where I make animated stories: short films, mini series and shorts. No genre is off the table.">
+<meta name="theme-color" content="#6a517a">
+<link rel="canonical" href="https://mythkite.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MythKite Animation">
+<meta property="og:title" content="MythKite Animation">
+<meta property="og:description" content="Every story takes its own shape.">
+<meta property="og:url" content="https://mythkite.com/">
+<meta property="og:image" content="https://mythkite.com/assets/share-1200x675.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/mythkite-avatar.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&family=Josefin+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="styles.css">
+
+<script>
+/* Decided before the first paint, so nothing flashes:
+   - "motion" is set unless the visitor's device asks for less motion. All movement on the page depends on it.
+   - the intro plays by itself once per visit; after that it rests on the logo (a cursor on it plays it again). */
+(function () {
+  var root = document.documentElement;
+  try {
+    var here = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var force = here && /[?&]motion=on\b/.test(location.search);       // for checking on this computer only
+    var calm = !force && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) return;
+    root.classList.add('motion');
+    if (sessionStorage.getItem('mythkite-intro-seen') !== '1') root.setAttribute('data-intro', 'pending');
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#films">Skip to the films</a>
+
+<!-- The bar. It appears once the opening has scrolled away. -->
+<nav class="nav later" aria-label="Sections">
+  <a class="nav-mark" href="#top"><img src="assets/mythkite-wordmark-dusk.svg" width="1056" height="376" alt="MythKite, back to the top"></a>
+  <ul class="nav-links">
+    <li><a class="link" href="#films">Films</a></li>
+    <li><a class="link" href="#about">About</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+
+  <!-- 1. THE OPENING: the painting is the page; the silent intro plays inside it, then rests on the logo. -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="scene">
+      <div class="frame">
+        <video class="intro" muted playsinline preload="none" tabindex="-1"></video>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+    <h1 class="lockup"><img src="assets/mythkite-lockup-dusk.svg" width="1056" height="759" alt="MythKite Animation"></h1>
+  </div>
+  <div class="intro-controls">
+    <button type="button" class="chip" id="intro-play" hidden>Play intro</button>
+  </div>
+
+  <!-- 2. THE TAGLINE AND THE LINKS -->
+  <div class="band">
+    <p class="tagline" data-settle>Every story takes its own shape.</p>
+
+    <!-- SOCIAL LINKS.
+         To add one: copy a whole <li>…</li> line, change the address and the name.
+         To remove one: delete its <li>…</li> line.
+         Every link is the same underlined style. -->
+    <ul class="links">
+      <li><a class="link" href="https://www.youtube.com/@MythKite" rel="noopener">YouTube</a></li>
+      <li><a class="link" href="https://www.instagram.com/mythkite/" rel="noopener">Instagram</a></li>
+      <li><a class="link" href="https://x.com/mythkite" rel="noopener">X</a></li>
+      <li><a class="link" href="https://www.tiktok.com/@mythkite" rel="noopener">TikTok</a></li>
+    </ul>
+  </div>
+
+</header>
+
+<!-- THE GENRE LINE: the genres from the channel description. site.js doubles the list so it can loop. -->
+<div class="genres later">
+  <div class="genres-track">
+    <ul class="genres-list" aria-label="Genres">
+      <li>Comedy</li>
+      <li>Romance</li>
+      <li>Horror</li>
+      <li>Fantasy</li>
+      <li>Sci-fi</li>
+      <li>Mystery</li>
+      <li>Drama</li>
+      <li>Adventure</li>
+      <li>Myth and folklore</li>
+    </ul>
+  </div>
+</div>
+
+<main class="later">
+
+  <!-- 3. THE FILMS: filled in from the YouTube channel by site.js. Nothing to edit here when a film goes up. -->
+  <section class="section" id="films" aria-labelledby="films-heading">
+    <p class="eyebrow" data-fade>Watch</p>
+    <h2 class="heading" id="films-heading" data-settle>Films</h2>
+
+    <div data-unfold>
+    <div class="player" id="player" data-state="loading" data-fold>
+      <div class="player-frame" id="player-frame"></div>
+      <div class="player-note" id="player-note">
+        <div class="player-art">
+          <img src="assets/mythkite-kite-dusk.svg" width="235" height="393" alt="">
+          <span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="player-note-text" id="player-note-text" aria-live="polite">
+          <noscript>
+            <p class="subheading">The films are on YouTube.</p>
+            <p><a class="text-link" href="https://www.youtube.com/@MythKite" rel="noopener">Watch on YouTube</a></p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <ul class="film-grid" id="film-grid" hidden></ul>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <div class="about">
+      <div>
+        <p class="eyebrow" data-fade>About</p>
+        <h2 class="heading" id="about-heading" data-settle>No genre is off the table</h2>
+      </div>
+      <div class="prose" data-fade>
+        <p>I'm a hobbyist filmmaker, and MythKite Animation is where I make animated stories: short films, mini series and shorts.</p>
+        <p>Comedy, romance, horror, fantasy, sci-fi, mystery, drama, adventure, myth and folklore, and anything else a good story asks for. Each one is drawn in the style that suits it.</p>
+        <p>I make them for adults. They are not for children.</p>
+      </div>
+    </div>
+
+    <h3 class="subheading shapes-heading" data-settle>Three shapes so far</h3>
+    <div class="shapes" data-unfold>
+      <figure class="shape" data-fold style="--i:0">
+        <img src="assets/shape-scifi.jpg" width="720" height="900" loading="lazy" alt="The kite as teal paper. Its shadow shows a flying saucer lifting a cow.">
+        <figcaption><span class="genre genre-scifi">Science fiction</span></figcaption>
+      </figure>
+      <figure class="shape" data-fold style="--i:1">
+        <img src="assets/shape-comedy.jpg" width="720" height="900" loading="lazy" alt="The kite as yellow paper. Its shadow shows a man tripping, his hat in the air.">
+        <figcaption><span class="genre genre-comedy">Comedy</span></figcaption>
+      </figure>
+      <figure class="shape" data-fold style="--i:2">
+        <img src="assets/shape-horror.jpg" width="720" height="900" loading="lazy" alt="The kite as near-black paper with a pair of glowing eyes.">
+        <figcaption><span class="genre genre-horror">Horror</span></figcaption>
+      </figure>
+    </div>
+    <p class="small shapes-note" data-fade>From the intro. The kite turns one colour, shows one shadow, then folds back to white.</p>
+  </section>
+
+</main>
+
+<footer class="footer later">
+  <div class="dusk-rule" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="footer-inner">
+    <img src="assets/mythkite-wordmark-dusk.svg" width="1056" height="376" alt="MythKite" class="footer-mark">
+    <!-- FOOTER LINKS: the same rule as above. One <li> line per link. -->
+    <ul class="footer-links">
+      <li><a class="link" href="https://www.youtube.com/@MythKite" rel="noopener">YouTube</a></li>
+      <li><a class="link" href="https://www.instagram.com/mythkite/" rel="noopener">Instagram</a></li>
+      <li><a class="link" href="https://x.com/mythkite" rel="noopener">X</a></li>
+      <li><a class="link" href="https://www.tiktok.com/@mythkite" rel="noopener">TikTok</a></li>
+    </ul>
+    <p class="small">&copy; 2026 MythKite Animation</p>
+  </div>
+</footer>
+
+<!-- If the script cannot load, nothing may stay hidden waiting for it. -->
+<script src="site.js" defer onerror="document.documentElement.classList.remove('motion'); document.documentElement.removeAttribute('data-intro');"></script>
+</body>
+</html>
